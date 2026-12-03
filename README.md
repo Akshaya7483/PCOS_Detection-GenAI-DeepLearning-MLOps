@@ -41,10 +41,13 @@ PCOS_Detection-GenAI-DeepLearning-MLOps/
 │
 ├── AGENTIC_AI/              Aria · LFM3 agent, tools, quick mode, clinicians, fine-tuning
 │   ├── src/  configs/  tests/
-│   └── finetune/            SFT dataset builder, LoRA training, tool-calling evaluation, Ollama Modelfile
+│   ├── knowledge/           PCOS guideline knowledge base Aria answers from (pcos_kb.json)
+│   ├── profiles/            fictional sample user Diya (sample_diya.json)
+│   └── finetune/            SFT dataset builder, LoRA training (local + Colab notebooks),
+│                            tool-calling evaluation, report script, Ollama Modelfile
 │
 └── WEBSITE/
-    ├── backend/             FastAPI (server.py) - serves the API and the built site
+    ├── backend/             FastAPI (server.py) - serves the API and the built site; tests/
     └── frontend/            React + TypeScript + Tailwind + Motion
 ```
 
@@ -112,7 +115,7 @@ Details: [DLNN/docs/phase_3_dlnn/PHASE_3_6_ROBUSTNESS.md](DLNN/docs/phase_3_dlnn
 Run each module's suite in its own process (GENAI and MLOPS both have a `quality_gate.py`, so they can't share one interpreter):
 
 ```powershell
-python -m pytest AGENTIC_AI/tests WEBSITE/backend/tests   # 41 artifact-free tests (agent, quick mode, booking, profiles, API) - run in CI
+python -m pytest AGENTIC_AI/tests WEBSITE/backend/tests   # 46 artifact-free tests (agent, quick mode, booking, profiles, API) - run in CI
 python -m pytest DLNN/tests                               # 73, need the generated artifacts
 python -m pytest DLNN/dashboard/test_dashboard.py         # 6
 python -m pytest GENAI/tests                              # 12
